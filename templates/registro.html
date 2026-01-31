@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registro de Empleado | Sistema Harrison</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="glass-card">
+        <h2>Crear Cuenta</h2>
+        <form action="/registro" method="POST">
+            <div class="form-group">
+                <label>Nombre Completo</label>
+                <input type="text" name="nombre" placeholder="Ej: Harrison Ortiz" required>
+            </div>
+            
+            <div class="form-group">
+                <label>Celular</label>
+                <input type="tel" name="celular" placeholder="300 000 0000" required>
+            </div>
+
+            <div class="form-group">
+                <label>Correo Electrónico</label>
+                <input type="email" name="correo" placeholder="correo@ejemplo.com" required>
+            </div>
+
+            <div class="form-group">
+                <label>Cargo / Perfil</label>
+                <select name="role_id" required>
+                    <option value="" disabled selected>Selecciona tu cargo</option>
+                    <option value="1">Administrador</option>
+                    <option value="2">Conductor</option>
+                    <option value="3">Bodega</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>Contraseña</label>
+                <input type="password" name="password" placeholder="********" required>
+            </div>
+
+            <button type="submit" class="btn-primary">Registrarme</button>
+        </form>
+        
+        <p class="link-text">
+            ¿Ya tienes cuenta? <a href="/login">Inicia sesión aquí</a>
+        </p>
+    </div>
+</body>
+</html>

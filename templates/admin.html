@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Panel Admin</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="glass-card" style="width: 90%; max-width: 800px; text-align: center;">
+        <h1>Panel Maestro: <span style="color:var(--primary-green)">{{ current_user.nombre }}</span></h1>
+        <h3 style="color: #94a3b8; margin-bottom: 20px;">Control de Usuarios Registrados</h3>
+
+        <table style="width:100%; color: white; border-collapse: collapse; text-align: left;">
+            <thead>
+                <tr style="border-bottom: 2px solid var(--primary-green); color: var(--primary-green);">
+                    <th style="padding: 12px;">Nombre</th>
+                    <th style="padding: 12px;">Correo</th>
+                    <th style="padding: 12px;">Cargo</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for emp in empleados %}
+                <tr style="border-bottom: 1px solid rgba(255,255,255,0.1);">
+                    <td style="padding: 12px;">{{ emp.nombre }}</td>
+                    <td style="padding: 12px;">{{ emp.correo }}</td>
+                    <td style="padding: 12px;">
+                        <span style="border: 1px solid var(--primary-green); padding: 2px 8px; border-radius: 4px; font-size: 0.8rem;">
+                            {{ emp.rol_perfil.nombre }}
+                        </span>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+
+        <div style="margin-top: 30px;">
+            <a href="/logout" class="btn-primary" style="text-decoration:none; padding: 10px 25px;">Salir del Sistema</a>
+        </div>
+    </div>
+</body>
+</html>

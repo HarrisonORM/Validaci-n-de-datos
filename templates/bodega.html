@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Panel Bodega</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="glass-card" style="width: 80%; text-align: center;">
+        <h1>Colaborador de Bodega: <span style="color:var(--primary-green)">{{ current_user.nombre }}</span></h1>
+        <p style="margin-bottom: 20px;">Gestión de inventario y Picking.</p>
+        
+        <img src="https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?q=80&w=600" 
+             alt="Bodega" style="width:100%; border-radius:15px; box-shadow: 0 10px 30px rgba(0,0,0,0.5);">
+        
+        <div style="margin-top: 30px;">
+            <a href="/logout" class="btn-primary" style="text-decoration:none; padding: 10px 25px;">Cerrar Sesión</a>
+        </div>
+    </div>
+</body>
+</html>
